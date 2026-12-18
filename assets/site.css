@@ -23,10 +23,18 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;heigh
 .brand{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:-.01em}
 .brand img{width:26px;height:26px}
 
+.lang{color:var(--muted);font-size:15px;margin-right:20px}
+.lang:hover{color:var(--text)}
+header nav{display:flex;align-items:center}
 .btn{display:inline-flex;align-items:center;height:40px;padding:0 18px;border-radius:999px;font-weight:550;font-size:15px;
   background:var(--text);color:var(--bg);transition:transform .15s,background .15s}
 .btn:hover{background:#fff;transform:translateY(-1px)}
 .btn.lg{height:48px;padding:0 24px;font-size:16px}
+
+/* Tamil: wider glyphs, no tight tracking */
+:lang(ta) h1,:lang(ta) h2{letter-spacing:0;line-height:1.25}
+:lang(ta) h1{font-size:clamp(32px,5vw,60px)}
+:lang(ta) h2{font-size:clamp(26px,3.4vw,40px)}
 
 /* hero */
 .hero{text-align:center;padding:128px 0 72px;position:relative}
@@ -39,8 +47,13 @@ h2{font-size:clamp(30px,4.4vw,48px)}
 
 .shot{border-radius:14px;border:1px solid var(--line);background:#0e1014;padding:6px;
   box-shadow:0 40px 120px -20px rgba(30,111,217,.25),0 20px 60px rgba(0,0,0,.6)}
-.shot img{border-radius:9px;width:100%}
+.shot img,.shot video{display:block;border-radius:9px;width:100%;height:auto}
 .hero .shot{margin-top:72px}
+
+/* facts */
+.facts{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}
+.facts li{padding:28px 24px;text-align:center;font-weight:550;font-size:17px;letter-spacing:-.01em}
+.facts li+li{border-left:1px solid var(--line)}
 
 /* moments */
 .moment{display:grid;grid-template-columns:5fr 7fr;gap:64px;align-items:center;padding:96px 0;border-top:1px solid var(--line)}
@@ -55,7 +68,7 @@ h2{font-size:clamp(30px,4.4vw,48px)}
 
 footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px}
 footer .wrap{display:flex;gap:24px;flex-wrap:wrap;justify-content:space-between;padding:32px 0}
-footer nav{display:flex;gap:24px}
+footer nav{display:flex;flex-wrap:wrap;gap:12px 24px}
 footer a:hover{color:var(--text)}
 
 /* legal pages */
@@ -77,6 +90,8 @@ footer a:hover{color:var(--text)}
   .moment,.moment.flip,.moment.wide{grid-template-columns:1fr;gap:32px;padding:72px 0;text-align:center}
   .moment.flip h2{order:0}
   .end{padding:104px 0 112px}
+  .facts{grid-template-columns:1fr}
+  .facts li+li{border-left:0;border-top:1px solid var(--line)}
   footer .wrap{flex-direction:column}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}

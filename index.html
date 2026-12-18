@@ -8,8 +8,15 @@
 <meta name="description" content="The AI presentation app for your church: songs, Bible, notices and livestream in one place. During the sermon, it listens and has every verse ready to show. English and Tamil.">
 <meta property="og:title" content="Rhemio Live">
 <meta property="og:description" content="The AI presentation app for your church. English and Tamil.">
-<meta property="og:image" content="https://rhemio.app/assets/img/app-sermon.webp">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rhemio.app/">
+<meta property="og:image" content="https://rhemio.app/assets/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#08090c">
+<link rel="alternate" hreflang="en" href="https://rhemio.app/">
+<link rel="alternate" hreflang="ta" href="https://rhemio.app/ta.html">
 <link rel="icon" href="assets/img/mark.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css">
@@ -18,7 +25,7 @@
 <header>
   <div class="wrap">
     <a class="brand" href="/"><img src="assets/img/mark.svg" alt="">Rhemio Live</a>
-    <a class="btn" href="mailto:admin@rhemio.app?subject=Rhemio%20Live%20pilot&amp;body=Church%3A%0ACity%3A%0ALanguages%3A%0A">Join the pilot</a>
+    <nav><a class="lang" href="ta.html" lang="ta">தமிழ்</a><a class="btn" href="mailto:admin@rhemio.app?subject=Rhemio%20Live%20pilot&amp;body=Church%3A%0ACity%3A%0ALanguages%3A%0A">Join the pilot</a></nav>
   </div>
 </header>
 
@@ -30,14 +37,15 @@
     <div class="shot"><picture><source media="(max-width:820px)" srcset="assets/img/suggestions-m.webp" width="900" height="1113"><img src="assets/img/app-sermon.webp" width="2400" height="1500" alt="Rhemio Live during a sermon: the live transcript on the left, suggested verses, points and quotes on the right."></picture></div>
   </section>
 
-  <section class="moment wrap">
-    <h2>It hears the verse.</h2>
-    <div class="shot"><img src="assets/img/popup.webp" width="1400" height="890" loading="lazy" alt="A suggestion card for John 3:16, heard as “John chapter 3 verse 16”, with a Show on LED button."></div>
-  </section>
+  <ul class="facts wrap">
+    <li>Nothing shows until you press Show.</li>
+    <li>Keeps presenting if the internet drops.</li>
+    <li>Mac and Windows.</li>
+  </ul>
 
-  <section class="moment flip wrap">
-    <h2>One press, on the LED.</h2>
-    <div class="shot"><img src="assets/img/led-verse.webp" width="1600" height="900" loading="lazy" alt="John 3:16 in the King James Version, shown full screen on the LED."></div>
+  <section class="moment wide wrap">
+    <h2>It hears the verse.</h2>
+    <div class="shot"><video src="assets/demo.mp4" poster="assets/img/demo-poster.webp" width="1112" height="744" autoplay muted loop playsinline preload="metadata" aria-label="The pastor says John chapter 3 verse 16, a card with the verse pops up, the volunteer presses Enter and the verse appears on the LED."></video></div>
   </section>
 
   <section class="moment wrap">
@@ -56,7 +64,7 @@
   </section>
 
   <section class="end wrap">
-    <h2>Free while we pilot.</h2>
+    <h2>Your congregation never<br>loses the verse.</h2>
     <a class="btn lg" href="mailto:admin@rhemio.app?subject=Rhemio%20Live%20pilot&amp;body=Church%3A%0ACity%3A%0ALanguages%3A%0A">Join the free pilot</a>
   </section>
 </main>
