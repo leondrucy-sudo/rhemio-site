@@ -1,0 +1,8 @@
+# Rhemio Live
+
+> A presentation app for churches. It listens to the sermon and has each Bible verse, sermon point and quote ready for a volunteer to show on the LED screen with one press. English and Tamil. Mac and Windows. Free during the pilot.
+
+- [Home](https://rhemio.app/)
+- [Privacy](https://rhemio.app/privacy.html)
+- [Terms](https://rhemio.app/terms.html)
+- Contact: admin@rhemio.app
