@@ -9,7 +9,7 @@
   --w:1120px;
 }
 *{box-sizing:border-box;margin:0}
-html{background:var(--bg);color:var(--text);font:16px/1.6 var(--font);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+html{overflow-x:clip;background:var(--bg);color:var(--text);font:16px/1.6 var(--font);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 img{display:block;max-width:100%;height:auto}
 a{color:inherit;text-decoration:none}
 :focus-visible{outline:2px solid var(--blue-hi);outline-offset:3px;border-radius:6px}
@@ -30,10 +30,10 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;heigh
 
 /* hero */
 .hero{text-align:center;padding:128px 0 72px;position:relative}
-.hero::before{content:"";position:absolute;inset:-120px 0 auto;height:640px;z-index:-1;pointer-events:none;
+.hero::before{content:"";position:absolute;top:-120px;left:50%;width:100vw;transform:translateX(-50%);height:640px;z-index:-1;pointer-events:none;
   background:radial-gradient(560px 320px at 50% 30%,rgba(30,111,217,.28),transparent 70%)}
 h1,h2{font-weight:650;letter-spacing:-.035em;line-height:1.05}
-h1{font-size:clamp(44px,7.5vw,84px)}
+h1{font-size:clamp(40px,6.4vw,76px)}
 h2{font-size:clamp(30px,4.4vw,48px)}
 .lead{color:var(--muted);font-size:clamp(17px,2vw,20px);max-width:40ch;text-wrap:balance;margin:24px auto 36px}
 
