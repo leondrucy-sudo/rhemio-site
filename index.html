@@ -3,77 +3,609 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rhemio Live</title>
-<meta name="claude:search" content="The website for Rhemio Live, an AI presentation app for churches that runs songs, Bible, notices and the livestream, and listens to the sermon to have Bible verses ready to show on the LED. A dark, minimal product landing page with real app screenshots and a join-the-pilot button, like a modern software homepage.">
-<meta name="description" content="The AI presentation app for your church: songs, Bible, notices and livestream in one place. During the sermon, it listens and has every verse ready to show. English and Tamil.">
+<title>Rhemio Live: the AI presentation app for your church</title>
+<meta name="description" content="Run your whole service from one app: songs, Bible, notices and the livestream. During the sermon it listens and has verses, points and quotes ready to show. English, Tamil and bilingual.">
 <meta property="og:title" content="Rhemio Live">
-<meta property="og:description" content="The AI presentation app for your church. English and Tamil.">
+<meta property="og:description" content="The AI presentation app for your church. Try it right on the page. English, Tamil and bilingual.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://rhemio.app/">
 <meta property="og:image" content="https://rhemio.app/assets/img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#08090c">
+<meta name="theme-color" content="#f9fafb">
+<link rel="canonical" href="https://rhemio.app/">
 <link rel="alternate" hreflang="en" href="https://rhemio.app/">
 <link rel="alternate" hreflang="ta" href="https://rhemio.app/ta.html">
 <link rel="icon" href="assets/img/mark.svg" type="image/svg+xml">
-<link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Noto+Sans+Tamil:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f9fafb,#0a0f1c);--soft:light-dark(#ffffff,#111a2e);--ink:light-dark(#0c1324,#eef2fa);--ink2:light-dark(#545e72,#a7b1c6);--line:light-dark(#e4e9f2,#22304d);--blue:#1e6fd9;--blue2:light-dark(#1559b8,#6aa6ff);--deep:#0a1733;--card:light-dark(#ffffff,#121b30)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Plus Jakarta Sans",Inter,sans-serif;letter-spacing:-.025em;line-height:1.05;margin:0}
+h2{font-size:clamp(32px,4.2vw,50px)}h3{font-size:19px;line-height:1.3;letter-spacing:-.01em}
+p{margin:0}a{color:inherit}
+.wrap{max-width:1200px;margin-inline:auto;padding-inline:max(5vw,16px)}
+.band{padding-block:clamp(72px,10vw,128px)}
+.sub{color:var(--ink2);font-size:18px;margin-top:16px;max-width:560px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font:600 16px/1 "Plus Jakarta Sans",sans-serif;text-decoration:none;border:1.5px solid transparent;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-1px)}.btn:focus-visible{outline:3px solid var(--blue2);outline-offset:3px}
+.pri{background:var(--blue);color:#fff}.pri:hover{background:#1559b8}
+.sec{border-color:var(--line);background:var(--card);color:var(--ink)}
+.btn svg{width:19px;height:19px;flex:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
 </head>
 <body>
-<header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <linearGradient id="led" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#16367e"/><stop offset="1" stop-color="#0a1b45"/></linearGradient>
+  <radialGradient id="glow" cx=".5" cy=".4" r=".6"><stop offset="0" stop-color="#3d7fff" stop-opacity=".35"/><stop offset="1" stop-color="#3d7fff" stop-opacity="0"/></radialGradient>
+  <linearGradient id="room" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eaf1fd"/><stop offset="1" stop-color="#dce7fa"/></linearGradient>
+  <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3Z"/></symbol>
+</defs></svg>
+
+<style>
+.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 96%,transparent);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:40px;height:68px}
+.brand{display:flex;align-items:center;gap:10px;font:800 19px/1 "Plus Jakarta Sans",sans-serif;text-decoration:none;letter-spacing:-.02em;white-space:nowrap;flex:none}
+.brand svg{width:30px;height:30px}
+.links{display:flex;align-items:center;gap:30px;font-weight:500;font-size:15.5px;color:var(--ink2);white-space:nowrap}.links a{text-decoration:none}.links a:hover{color:var(--ink)}
+.top .act{margin-left:auto;display:flex;align-items:center;gap:18px;flex:none}
+.top .btn{min-height:42px;padding:0 20px;font-size:15px;white-space:nowrap}
+.lang{display:flex;align-items:center;height:42px;padding-bottom:2px;font:600 15px/1 "Noto Sans Tamil",sans-serif;text-decoration:none;color:var(--ink2)}.lang:hover{color:var(--ink)}
+@media(max-width:1000px){.links{display:none}}
+@media(max-width:480px){.top .wrap{gap:12px}.top .act{gap:12px}.top .btn{padding:0 14px;font-size:14px}.brand{font-size:17px}.brand svg{width:26px;height:26px}}
+</style>
+<header class="top">
   <div class="wrap">
-    <a class="brand" href="/"><img src="assets/img/mark.svg" alt="">Rhemio Live</a>
-    <nav><a class="lang" href="ta.html" lang="ta">தமிழ்</a><a class="btn" href="mailto:admin@rhemio.app?subject=Rhemio%20Live%20pilot&amp;body=Church%3A%0ACity%3A%0ALanguages%3A%0A">Join the pilot</a></nav>
+    <a class="brand" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="7" fill="#1E6FD9"/><g transform="translate(3.6 3.6) scale(0.7)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V9l8-6 8 6v12"/><path d="M7 15h1.5l1.5-3 2 6 2-5 1.5 2H17"/></g></svg>Rhemio Live</a>
+    <nav class="links"><a href="#demo">Try it live</a><a href="#features">Features</a><a href="#faq">Questions</a></nav>
+    <div class="act">
+      <a class="btn pri" href="mailto:admin@rhemio.app?subject=Rhemio%20Live%20pilot&amp;body=Church%3A%0ACity%3A%0ALanguages%3A%0A">Join the pilot</a>
+    </div>
   </div>
 </header>
 
-<main>
-  <section class="hero wrap">
-    <h1>The AI presentation app<br>for your church.</h1>
-    <p class="lead">Songs, Bible, notices and your livestream in one place. During the sermon, it listens and has every verse ready to show.</p>
-    <a class="btn lg" href="mailto:admin@rhemio.app?subject=Rhemio%20Live%20pilot&amp;body=Church%3A%0ACity%3A%0ALanguages%3A%0A">Join the free pilot</a>
-    <div class="shot"><picture><source media="(max-width:820px)" srcset="assets/img/suggestions-m.webp" width="900" height="1113"><img src="assets/img/app-sermon.webp" width="2400" height="1500" alt="Rhemio Live during a sermon: the live transcript on the left, suggested verses, points and quotes on the right."></picture></div>
-  </section>
+<style>
+.hero{text-align:center;padding-top:clamp(40px,6vw,72px);max-width:1300px}
+.pill{display:inline-flex;gap:8px;align-items:center;padding:6px 14px 6px 6px;border-radius:999px;border:1px solid var(--line);font-size:14px;font-weight:500;color:var(--ink2)}
+.pill b{background:light-dark(#e8f0fd,#1a2d55);color:var(--blue2);border-radius:999px;padding:3px 10px;font-size:13px;font-weight:600}
+.hero h1{font-size:clamp(30px,3.7vw,50px);letter-spacing:-.035em;line-height:1.1;margin:0 auto;text-wrap:balance}
+.hero .sub{margin:14px auto 0;font-size:clamp(16px,1.3vw,18px);max-width:620px;text-wrap:balance}
+.cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:26px}
+.collage{position:relative;margin:clamp(32px,4vw,48px) auto 0;aspect-ratio:16/9.3;border-radius:32px;overflow:hidden;
+  background:radial-gradient(60% 80% at 15% 10%,#d3e4ff 0%,transparent 60%),radial-gradient(60% 80% at 90% 90%,#d6e6ff 0%,transparent 60%),#edf3fd}
+.collage img,.collage .c-led{position:absolute;display:block;height:auto;box-shadow:0 30px 60px -28px #1a1f4d66,0 0 0 1px #ffffff99}
+.c-led{left:15%;top:7%;width:70%;border-radius:16px;border:8px solid #0c1230;overflow:hidden}
+.c-led .vs{font:700 clamp(12px,2.05vw,28px)/1.3 "Inter","Plus Jakarta Sans",sans-serif;max-width:22em;margin-inline:auto}
+.c-led .vs sup{font-size:.55em;opacity:.8;margin-right:.15em}
+.c-led .ref{font:600 clamp(9px,1vw,14px)/1.3 Inter,sans-serif;color:#dbe6ff;margin-top:.6em}
+.led video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.c-lines{left:3.5%;bottom:9%;width:24%;border-radius:16px}
+.c-pop{right:3.5%;bottom:5%;width:31%;border-radius:18px}
+.collage{container-type:inline-size}
+.collage .hc{position:absolute;display:flex;flex-direction:column;gap:.55em;text-align:left;background:light-dark(#fff,#121b30);color:var(--ink);padding:1.1em 1.2em;
+  font:500 clamp(9px,1.05cqw,14px)/1.45 Inter,sans-serif;box-shadow:0 30px 60px -28px #1a1f4d66,0 0 0 1px #ffffff99}
+.hc-h{display:flex;align-items:center;gap:.5em;font:700 1.05em/1.2 "Plus Jakarta Sans",sans-serif}
+.hc-h span:not(.hc-mic){margin-left:auto;font:500 .85em Inter,sans-serif;color:var(--ink2)}
+.hc-mic{width:.6em;height:.6em;border-radius:50%;background:#e5484d;animation:dmPulse 1.6s infinite}
+.c-lines p{color:var(--ink2)}.c-lines p:last-child{color:var(--ink)}
+.hc-lk{text-decoration:underline;text-decoration-color:#7aa7f5;text-underline-offset:.25em}
+.hc-lk sup,.hc-card small sup{color:var(--blue2);font-weight:700}
+.hc-card{border:2px solid var(--blue);border-radius:.9em;padding:.8em .9em;display:grid;gap:.35em;background:light-dark(#f6f9fe,#131f38)}
+.hc-card small{font:700 .78em Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#1e6fd9;display:flex;gap:.4em;align-items:center}
+.hc-card small sup{background:var(--blue);color:#fff;border-radius:999px;padding:0 .45em;letter-spacing:0;font-size:.95em}
+.hc-card strong{font:800 1.2em/1.25 "Plus Jakarta Sans",sans-serif}
+.hc-card p{color:var(--ink2)}
+.hc-row{display:flex;gap:.5em;align-items:center;margin-top:.2em}
+.hc-on{background:light-dark(#e8f0fd,#1a2d55);color:var(--blue2);border-radius:999px;padding:.35em .9em;font-weight:700;font-size:.92em}
+.hc-tag{display:inline-flex;align-items:center;gap:.35em;background:var(--blue);color:#fff;border-radius:999px;font-weight:700;font-size:.82em;padding:.2em .7em}
+.hc-tag::before{content:"";width:.5em;height:.5em;border-radius:50%;background:#fff}
+.c-try{position:absolute;left:50%;bottom:3.2%;transform:translateX(-50%);z-index:2;display:inline-flex;align-items:center;gap:.6em;white-space:nowrap;
+  background:var(--deep);color:#fff;text-decoration:none;border-radius:999px;padding:.7em 1.3em;font:600 clamp(11px,1.15cqw,15px)/1 "Plus Jakarta Sans",sans-serif;box-shadow:0 14px 30px -12px #0a1733aa}
+.c-try:hover{background:#1e6fd9}
+.c-try-dot{width:.6em;height:.6em;border-radius:50%;background:#6aa6ff;box-shadow:0 0 0 0 #6aa6ff;animation:tryPing 1.8s infinite}
+@keyframes tryPing{70%{box-shadow:0 0 0 .7em #6aa6ff00}100%{box-shadow:0 0 0 0 #6aa6ff00}}
+@keyframes dmPulse{50%{opacity:.35}}
+@media(max-width:700px){.collage{aspect-ratio:4/4.6}.collage .c-led{left:6%;top:6%;width:88%}.collage .c-lines{display:none}.collage .c-pop{right:6%;bottom:12%;width:80%}.collage .hc{font-size:clamp(10px,3.2cqw,14px)}.c-try{font-size:clamp(11px,3.3cqw,14px);bottom:3%}}
+</style>
+<section class="hero wrap">
+  <h1>The AI presentation app for your church.</h1>
+  <p class="sub">Run your whole service from one app. Let AI handle the sermon.</p>
+  <div class="cta">
+    <a class="btn pri" href="mailto:admin@rhemio.app?subject=Rhemio%20Live%20pilot&amp;body=Church%3A%0ACity%3A%0ALanguages%3A%0A">Join the free pilot</a>
+    <a class="btn sec" href="https://wa.me/919500995305?text=Hi%2C%20I%27d%20like%20to%20know%20about%20the%20Rhemio%20Live%20pilot%20for%20our%20church." target="_blank" rel="noopener" data-wa><svg><use href="#wa"/></svg>Talk to us on WhatsApp</a>
+  </div>
+  <div class="collage" role="img" aria-label="Rhemio Live during a sermon: the LED showing John 3:16, the verse card the volunteer put on screen, and the live transcript it came from.">
+    <div class="c-led led"><video src="assets/glass.mp4" poster="assets/stage.webp" autoplay muted loop playsinline preload="metadata"></video>
+      <div class="ledtxt"><p class="en vs"><sup>16</sup>For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life.</p><p class="ref">John 3:16 · King James Version</p></div></div>
+    <div class="c-lines hc" aria-hidden="true">
+      <div class="hc-h"><span class="hc-mic"></span>Transcript</div>
+      <p>Open your Bibles with me to John chapter three.</p>
+      <p>Verse sixteen. Let's read it together.</p>
+      <p class="hc-lk">For God so loved the world, that he gave his only begotten Son…<sup>1</sup></p>
+    </div>
+    <div class="c-pop hc" aria-hidden="true">
+      <div class="hc-h">Margin<span>from the sermon</span></div>
+      <div class="hc-card">
+        <small>Verse <sup>1</sup></small>
+        <strong>John 3:16 · KJV</strong>
+        <p>For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him…</p>
+        <div class="hc-row"><span class="hc-on">On screen</span><span class="hc-tag">Live</span></div>
+      </div>
+    </div>
+    <a class="c-try" href="#demo"><span class="c-try-dot"></span>Try it yourself: run a sample service below ↓</a>
+  </div>
+</section>
 
-  <ul class="facts wrap">
-    <li>Nothing shows until you press Show.</li>
-    <li>Keeps presenting if the internet drops.</li>
-    <li>Mac and Windows.</li>
-  </ul>
+<style>
+.demo .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(32px,5vw,72px);align-items:center}
+.demo ol{list-style:none;margin:32px 0 0;padding:0;display:grid;gap:22px}
+.demo li{display:grid;grid-template-columns:36px 1fr;gap:14px}
+.demo li span{width:36px;height:36px;border-radius:50%;background:light-dark(#e8f0fd,#1a2d55);color:var(--blue2);display:grid;place-items:center;font:700 15px "Plus Jakarta Sans",sans-serif}
+.demo li p{color:var(--ink2);margin-top:4px}
+.stack2{position:relative;padding:5% 7% 13% 5%;border-radius:32px;background:radial-gradient(60% 70% at 85% 15%,#d3e4ff,transparent 60%),radial-gradient(60% 70% at 10% 90%,#d6e6ff,transparent 60%),#edf3fd}
+.win{border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px var(--line),0 50px 100px -50px #0a173366}
+.win .bar{display:flex;align-items:center;gap:7px;height:36px;padding:0 14px;background:light-dark(#f3f5f9,#1a2338);border-bottom:1px solid var(--line)}
+.win .bar i{width:11px;height:11px;border-radius:50%;background:light-dark(#d5dbe5,#33405c)}
+.win .bar span{margin-inline:auto;transform:translateX(-24px);font-size:13px;font-weight:600;color:var(--ink2)}
+.win video{display:block;width:100%;height:auto}
+.ledwin{position:absolute;right:3%;bottom:4%;width:44%;margin:0}
+.ledwin video{display:block;width:100%;height:auto;border-radius:12px;border:6px solid #0a1430;box-shadow:0 30px 60px -24px #0a1733aa}
+.ledwin figcaption{display:none}
+@media(max-width:880px){.ledwin{right:0;width:52%}}
+@media(max-width:880px){.demo .wrap{grid-template-columns:1fr}}
+</style>
+<style>
+.demo-live{padding:3%}
+.dm [hidden]{display:none!important}
+.dm .bar span{transform:none}
+.dm-badge{font:600 11.5px/1 "Plus Jakarta Sans",sans-serif;color:var(--blue2);background:light-dark(#e8f0fd,#1a2d55);border-radius:999px;padding:5px 10px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.dm-hint{position:relative;animation:dmRing 1.8s infinite}
+@keyframes dmRing{0%{box-shadow:0 0 0 0 #1e6fd977}70%{box-shadow:0 0 0 8px #1e6fd900}100%{box-shadow:0 0 0 0 #1e6fd900}}
+.dm-bubble{position:absolute;z-index:3;background:var(--deep);color:#fff;font:600 12px/1.3 "Plus Jakarta Sans",sans-serif;border-radius:10px;padding:7px 10px;white-space:nowrap;pointer-events:none;animation:dmIn .3s ease}
+.dm-bubble::after{content:"";position:absolute;top:100%;left:16px;border:6px solid transparent;border-top-color:var(--deep)}
+.demo .wrap{grid-template-columns:1fr;gap:40px}
+.demo .wrap>div:first-child{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px 56px;align-items:end}
+.demo .wrap>div:first-child ol{margin:0;grid-template-columns:repeat(3,minmax(0,1fr));grid-column:1/-1}
+@media(max-width:880px){.demo .wrap>div:first-child{grid-template-columns:1fr}.demo .wrap>div:first-child ol{grid-template-columns:1fr}}
+.dm-scr.long{font-size:clamp(7px,.85vw,12.5px)}
+.dm{font-size:12.5px;line-height:1.4;user-select:none}
+.dm button{font:inherit;color:inherit;cursor:pointer}
+.dm-app{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,5fr) minmax(0,3.4fr);gap:10px;padding:10px;background:light-dark(#eef3fa,#0d1527);min-height:420px}
+.dm-order,.dm-mid,.dm-out{background:var(--card);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:4px}
+.dm-order b{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);margin:8px 2px 2px}.dm-order b:first-child{margin-top:0}
+.dm-order button{text-align:left;border:0;background:none;padding:7px 8px;border-radius:9px;font-weight:600;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.dm-order button:hover{background:light-dark(#f1f5fb,#18233b)}
+.dm-order button.on{background:light-dark(#e8f0fd,#1a2d55);color:var(--blue2)}
+.dm-order em{font-style:normal;font-size:10.5px;font-weight:500;color:var(--ink2);width:100%}
+.dm-order .mic{width:7px;height:7px;border-radius:50%;background:#e5484d;animation:dmPulse 1.6s infinite}
+@keyframes dmPulse{50%{opacity:.35}}
+.dm-h{font:700 12px/1.2 "Plus Jakarta Sans",sans-serif;display:flex;justify-content:space-between;gap:8px;align-items:baseline;margin:2px 2px 6px}
+.dm-h span,.dm-h em{font:500 10.5px Inter,sans-serif;font-style:normal;color:var(--ink2);text-align:right}
+.dm-sermon{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:10px;flex:1;min-height:0}
+.dm-tr{overflow:hidden;display:flex;flex-direction:column}
+#dmLines{display:flex;flex-direction:column;gap:6px;justify-content:flex-end;flex:1;overflow:hidden;max-height:330px}
+#dmLines p{color:var(--ink2);animation:dmIn .4s ease}
+#dmLines p:last-child{color:var(--ink)}
+#dmLines p.lk{text-decoration:underline;text-decoration-color:#7aa7f5;text-underline-offset:3px}
+#dmLines sup{color:var(--blue2);font-weight:700;margin-left:2px}
+@keyframes dmIn{from{opacity:0;transform:translateY(6px)}}
+#dmCards{display:flex;flex-direction:column;gap:8px;overflow:hidden;max-height:340px}
+.dm-wait{color:var(--ink2);font-size:11.5px}
+.dm-card{border-radius:12px;padding:9px 10px;background:light-dark(#f6f9fe,#131f38);border:1.5px solid transparent;display:grid;gap:4px;animation:dmIn .4s ease}
+.dm-card small{font-weight:700;font-size:10px;letter-spacing:.05em;text-transform:uppercase;display:flex;gap:6px;align-items:center}
+.dm-card small sup{background:var(--blue);color:#fff;border-radius:999px;padding:0 5px;font-size:9.5px;letter-spacing:0}
+.dm-card.verse small{color:#1e6fd9}.dm-card.point small{color:#0f8a5f}.dm-card.quote small{color:#7c4ddb}
+.dm-card strong{font:700 12.5px/1.3 "Plus Jakarta Sans",sans-serif}
+.dm-card p{color:var(--ink2);font-size:11.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.dm-card .row{display:flex;gap:6px;align-items:center;margin-top:2px}
+.dm-card button{border:0;border-radius:999px;background:var(--blue);color:#fff;font-weight:700;font-size:11.5px;padding:5px 12px}
+.dm-card.live{border-color:var(--blue)}
+.dm-card.live button{background:light-dark(#e8f0fd,#1a2d55);color:var(--blue2)}
+.dm-tag{display:inline-flex;align-items:center;gap:4px;background:var(--blue);color:#fff;border-radius:999px;font:700 10px Inter,sans-serif;padding:2px 8px}
+.dm-tag::before{content:"";width:6px;height:6px;border-radius:50%;background:#fff}
+.dm-songs{display:flex;flex-direction:column;flex:1}
+.dm-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.dm-tile{border:0;padding:0;background:none;text-align:left;display:grid;gap:4px}
+.dm-tile .cap{display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:600;color:var(--ink2);min-height:18px}
+.dm-tile .scr{aspect-ratio:16/9;border-radius:8px;background:#0a1b45;color:#fff;display:grid;place-content:center;text-align:center;padding:8px;font:700 9.5px/1.35 "Plus Jakarta Sans",sans-serif;white-space:pre-line;transition:outline-color .15s;outline:3px solid transparent;outline-offset:2px}
+.dm-tile:hover .scr{outline-color:light-dark(#bcd5ff,#2b4c86)}
+.dm-tile.live .scr{outline-color:var(--blue)}
+.dm-tile.next .scr{outline:2px dashed light-dark(#b8c2d3,#3a4866)}
+.dm-out{gap:6px}
+.dm-led{position:relative;aspect-ratio:16/9;border-radius:9px;overflow:hidden;background:#05070d;margin-bottom:6px}
+.dm-led video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .3s}
+.dm-led.bg video{opacity:1}
+.dm-scr{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:7%;color:#fff;font:700 clamp(8px,1.05vw,15px)/1.35 "Plus Jakarta Sans",sans-serif;white-space:pre-line;text-shadow:0 1px 6px #0008}
+.dm-scr small{display:block;margin-top:6px;font:600 .8em Inter,sans-serif;opacity:.85}
+.dm-scr .big{font-size:1.3em}
+.dm-stream{background:linear-gradient(160deg,#3a4a63,#1d2738)}
+.dm-stream::before{content:"";position:absolute;left:38%;top:18%;width:24%;height:70%;border-radius:40% 40% 8px 8px;background:#11182499}
+.dm-onair{position:absolute;left:6px;top:6px;font:700 9px Inter,sans-serif;font-style:normal;color:#fff;background:#0a1733cc;border-radius:5px;padding:2px 6px}
+.dm-onair::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#6aa6ff;margin-right:4px}
+.dm-l3{position:absolute;left:5%;right:5%;bottom:7%;background:#0a1733e6;border-left:3px solid var(--blue);border-radius:5px;padding:5px 8px;color:#fff;font:600 clamp(7.5px,.8vw,10.5px)/1.35 "Plus Jakarta Sans",sans-serif;white-space:pre-line;animation:dmIn .3s ease}
+.dm-l3 small{display:block;color:#a9c4ff;font:600 .85em Inter,sans-serif}
+.dm-lines{display:flex;gap:5px;align-items:center;flex-wrap:wrap;font-size:10.5px;color:var(--ink2)}
+.dm-lines button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:3px 9px;font-weight:600;font-size:10.5px}
+.dm-lines button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.dm-try{margin:14px 4px 0;font-size:14px;color:var(--ink2);text-align:center}
+@media(max-width:880px){.dm-app{grid-template-columns:1fr;min-height:0}.dm-order{flex-direction:row;flex-wrap:wrap}.dm-order b{display:none}.dm-order em{display:none}.dm-sermon{grid-template-columns:1fr}#dmLines{max-height:150px}.dm-out{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px}.dm-out .dm-h{grid-row:1}.dm-lines{grid-column:1/-1}}
+</style>
+<section class="demo band" id="demo">
+  <div class="wrap">
+    <div>
+      <h2>See it during a sermon.</h2>
+      <p class="sub">From spoken word to screen in seconds. Try it: a working copy of the app's screen, with a sample sermon.</p>
+      <ol>
+        <li><span>1</span><div><h3>It listens</h3><p>His words appear as text, live, in English, Tamil or a mix of both.</p></div></li>
+        <li><span>2</span><div><h3>It prepares</h3><p>Verses, sermon points and quotes arrive as cards, formatted for your screens.</p></div></li>
+        <li><span>3</span><div><h3>You show it</h3><p>One press puts it on the LED and the livestream. Nothing goes up without you.</p></div></li>
+      </ol>
+    </div>
+    <div class="stack2 demo-live">
+      <div class="win dm" id="dm">
+        <div class="bar"><i></i><i></i><i></i><span>Rhemio Live</span><b class="dm-badge"><span class="c-try-dot"></span>Interactive: click anything</b></div>
+        <div class="dm-app">
+          <nav class="dm-order" aria-label="Running order">
+            <b>Songs</b>
+            <button data-mode="songs">Blessed Assurance</button>
+            <b>Sermon</b>
+            <button data-mode="sermon" class="on"><span class="mic"></span>Sermon<em>AI listens</em></button>
+            <b>End</b>
+            <button data-mode="bene">Benediction</button>
+          </nav>
+          <div class="dm-mid">
+            <div class="dm-sermon" data-pane="sermon">
+              <div class="dm-tr" aria-live="polite"><div class="dm-h">Transcript</div><div id="dmLines"></div></div>
+              <div class="dm-cards"><div class="dm-h">Margin</div><div id="dmCards"><p class="dm-wait">Cards appear here as he preaches…</p></div></div>
+            </div>
+            <div class="dm-songs" data-pane="songs" hidden>
+              <div class="dm-h">Blessed Assurance <em>Fanny Crosby, 1873</em></div>
+              <div class="dm-tiles" id="dmTiles"></div>
+            </div>
+            <div class="dm-songs" data-pane="bene" hidden>
+              <div class="dm-h">Benediction <em>Numbers 6:24–26</em></div>
+              <div class="dm-tiles" id="dmBene"></div>
+            </div>
+          </div>
+          <aside class="dm-out">
+            <div class="dm-h">LED <span id="dmLedSub">Nothing on screen</span></div>
+            <div class="dm-led" id="dmLed"><div class="dm-scr"></div></div>
+            <div class="dm-h">Stream <span>2 lines</span></div>
+            <div class="dm-led dm-stream" id="dmStream"><i class="dm-onair">LIVE</i><div class="dm-l3" hidden></div></div>
+            <div class="dm-lines" id="dmStLines" hidden><span>Stream shows</span><button data-sl="0" class="on">Lines 1–2</button><button data-sl="2">Lines 3–4</button></div>
+          </aside>
+        </div>
+      </div>
+      <p class="dm-try" id="dmTry">Try it: press <b>Show</b> on a card, or open <b>Blessed Assurance</b> and click a slide.</p>
+    </div>
+  </div>
+</section>
 
-  <section class="moment wide wrap">
-    <h2>It hears the verse.</h2>
-    <div class="shot"><video src="assets/demo.mp4" poster="assets/img/demo-poster.webp" width="1112" height="744" autoplay muted loop playsinline preload="metadata" aria-label="The pastor says John chapter 3 verse 16, a card with the verse pops up, the volunteer presses Enter and the verse appears on the LED."></video></div>
-  </section>
+<style>
+.feat{padding-top:0}
+.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px;margin-top:44px}
+.tile{background:var(--soft);border:0;border-radius:24px;padding:30px;display:flex;flex-direction:column;gap:10px;overflow:hidden}
+.tile p{color:var(--ink2)}
+.mock{margin-top:auto;padding-top:0;position:relative;border-radius:16px;background:var(--card);box-shadow:0 0 0 1px var(--line),0 20px 40px -28px #0a173344;overflow:hidden;font-size:13.5px;margin-top:22px}
+.tile>.mock{margin-top:auto}.tile>p+.mock{margin-top:22px}
+.ro{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,5fr);gap:14px;padding:14px}
+.ro-list{display:flex;flex-direction:column;gap:3px}
+.ro-list b{font-size:11.5px;font-weight:600;color:var(--ink2);margin:8px 0 2px}.ro-list b:first-child{margin-top:0}
+.ro-list span{padding:6px 9px;border-radius:8px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ro-list span.on{background:#1e6fd9;color:#fff}.ro-list em{font-style:normal;font-size:11.5px;color:var(--ink2);margin-left:4px}
+.ro-slides{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-content:start}
+.sl{position:relative;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:#0a1b45}
+.sl img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sl p{position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:#fff;font:700 clamp(9px,1vw,12.5px)/1.3 "Plus Jakarta Sans",sans-serif;padding:6px}
+.sl.live{outline:3px solid #1e6fd9;outline-offset:2px}
+.sl i{position:absolute;left:6px;top:6px;font:600 10px Inter,sans-serif;font-style:normal;background:#1e6fd9;color:#fff;border-radius:999px;padding:1px 7px}
+.plan{padding:14px;display:grid;gap:12px}
+.pl-doc{display:grid;gap:6px;font-weight:500}.pl-doc span{color:var(--ink2)}.pl-doc .hit{color:var(--ink);background:light-dark(#e8f0fd,#1a2d55);border-radius:6px;padding:2px 6px;margin-inline:-6px}
+.pl-card{border:2px solid light-dark(#bcd5ff,#2b4c86);border-radius:12px;padding:12px;display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center}
+.pl-card small{grid-column:1/-1;color:var(--blue2);font-weight:600;font-size:11.5px}
+.pl-card strong{font:800 15px/1.25 "Plus Jakarta Sans",sans-serif}
+.pl-card button{border:0;background:#1e6fd9;color:#fff;font:700 12.5px "Plus Jakarta Sans",sans-serif;border-radius:999px;padding:7px 14px}
+.stream{aspect-ratio:16/9;background:#0a1b45}.stream .sbg,.stream svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.stream .live,.stream .l3{z-index:1}
+.stream .live{position:absolute;left:12px;top:12px;font:700 11px Inter,sans-serif;color:#fff;background:#0a1733cc;border-radius:6px;padding:3px 8px}
+.stream .live::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#6aa6ff;margin-right:6px;vertical-align:1px}
+.l3{position:absolute;left:5%;right:5%;bottom:7%;background:#0a1733e6;border-left:4px solid #1e6fd9;border-radius:6px;padding:10px 14px;color:#fff}
+.tile .l3 p{color:#fff;font:600 clamp(11px,1.15vw,14px)/1.35 "Plus Jakarta Sans",sans-serif}.l3 small{color:#a9c4ff;font-size:11.5px}
+.gdoc{padding:18px 20px;display:grid;gap:8px;line-height:1.5}
+.gdoc strong{font:700 15px "Plus Jakarta Sans",sans-serif;margin-bottom:4px}
+.gdoc p{color:var(--ink2)}.gdoc .typing{color:var(--ink)}
+.gdoc i{display:inline-block;width:2px;height:1.1em;background:#1e6fd9;vertical-align:-3px;margin-left:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+@media(max-width:640px){.ro{grid-template-columns:1fr}}
+.t1{background:light-dark(#e3eefe,#14223e)}.t2{background:light-dark(#e6effe,#14223e)}.t3{background:light-dark(#e8f0fd,#171c38)}.t4{background:light-dark(#eef3fd,#131d33)}
+.w4{grid-column:span 4}.w2{grid-column:span 2}.w3{grid-column:span 3}
+@media(max-width:960px){.w4,.w2{grid-column:span 3}}
+@media(max-width:640px){.bento{grid-template-columns:1fr}.w2,.w3,.w4{grid-column:auto}}
+</style>
+<section class="feat band" id="features">
+  <div class="wrap">
+    <h2>One app for the whole service.</h2>
+    <p class="sub">From the first song to the last notice, built for the volunteer at the desk.</p>
+    <div class="bento">
+      <div class="tile w4 t1">
+        <h3>Running order</h3>
+        <p>Songs, Bible, notices, media and the sermon, grouped the way your service runs.</p>
+        <div class="mock ro">
+          <div class="ro-list">
+            <b>Songs</b><span class="on">Holy, Holy, Holy</span><span>Blessed Assurance</span>
+            <b>Announcements</b><span>Youth camp · 10 January</span>
+            <b>Sermon</b><span>Sermon <em>AI listens</em></span>
+          </div>
+          <div class="ro-slides">
+            <div class="sl live"><img src="assets/stage.webp" alt=""><p>Holy, holy, holy!<br>Lord God Almighty!</p><i>Live</i></div>
+            <div class="sl"><img src="assets/stage.webp" alt=""><p>Early in the morning<br>our song shall rise to Thee</p></div>
+            <div class="sl"><img src="assets/stage.webp" alt=""><p>Holy, holy, holy!<br>Merciful and mighty!</p></div>
+            <div class="sl"><img src="assets/stage.webp" alt=""><p>God in three persons,<br>blessèd Trinity!</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="tile w2 t2">
+        <h3>Sermon plan</h3>
+        <p>Type the points before the service. Each one is ready the moment he says it.</p>
+        <div class="mock plan">
+          <div class="pl-doc"><span>1. The gift of peace</span><span class="hit">2. Make room for the King</span><span>3. Open the door</span></div>
+          <div class="pl-card"><small>Sermon point · from your plan</small><strong>2. Make room for the King</strong><button tabindex="-1">Show</button></div>
+        </div>
+      </div>
+      <div class="tile w3 t3">
+        <h3>Livestream</h3>
+        <p>A clean lower third for your stream, with its own font and placement.</p>
+        <div class="mock stream">
+          <img src="assets/stage.webp" alt="" class="sbg">
+          <svg viewBox="0 0 480 270" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="sfl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a1733" stop-opacity="0"/><stop offset="1" stop-color="#0a1733" stop-opacity=".85"/></linearGradient></defs><rect y="150" width="480" height="120" fill="url(#sfl)"/><circle cx="240" cy="132" r="17" fill="#0b1a3d"/><path d="M206 200 q34-64 68 0z" fill="#0b1a3d"/><path d="M204 186 h72 l-8 84 h-56z" fill="#13275a"/><rect x="200" y="182" width="80" height="8" rx="3" fill="#1f3a7a"/></svg>
+          <span class="live">LIVE</span>
+          <div class="l3"><p>And we know that all things work together for good to them that love God.</p><small>Romans 8:28 · KJV</small></div>
+        </div>
+      </div>
+      <div class="tile w3 t4">
+        <h3>Live Google Doc</h3>
+        <p>The sermon fills a Google Doc line by line as he speaks, with a full sermon doc afterwards.</p>
+        <div class="mock gdoc">
+          <strong>Sunday sermon · live</strong>
+          <p>Good morning church, please open your Bibles with me.</p>
+          <p>Today we are reading from John chapter 3 verse 16.</p>
+          <p>Grace is not something you earn, it is something you receive.</p>
+          <p class="typing">Your past does not decide your future<i></i></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
-  <section class="moment wrap">
-    <h2>And on your livestream.</h2>
-    <div class="shot"><img src="assets/img/stream.webp" width="1600" height="900" loading="lazy" alt="Romans 8:28 shown as a lower third over the livestream picture."></div>
-  </section>
+<style>
+.langs .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(28px,5vw,72px);align-items:center}
+.lgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.lcard{background:var(--soft);border-radius:24px;padding:28px}
+.lcard .big{font:800 clamp(30px,3.4vw,44px)/1.1 "Plus Jakarta Sans",sans-serif;letter-spacing:-.03em}
+.lcard .big.ta{font-family:"Noto Sans Tamil",sans-serif;letter-spacing:0}
+.lcard p{color:var(--ink2);margin-top:10px}
+.l1{background:light-dark(#e6effe,#14223e)}.l2{background:light-dark(#e3eefe,#14223e)}
+@media(max-width:880px){.langs .wrap{grid-template-columns:1fr}}
+@media(max-width:520px){.lgrid{grid-template-columns:1fr}}
+</style>
+<section class="langs band" style="padding-top:0">
+  <div class="wrap">
+    <h2>Supports English and Tamil now.</h2>
+    <div class="lgrid">
+      <div class="lcard l1"><div class="big">English</div><p>Sermons, songs and Bibles in English.</p></div>
+      <div class="lcard l2"><div class="big ta">தமிழ்</div><p>Tamil sermons, songs and Bibles, with proper Tamil type, even from old song fonts.</p></div>
+    </div>
+  </div>
+</section>
 
-  <section class="moment flip wrap">
-    <h2>Tamil, done right.</h2>
-    <div class="shot"><img src="assets/img/led-song.webp" width="1600" height="900" loading="lazy" alt="A Tamil worship song chorus shown on the LED."></div>
-  </section>
+<style>
+.tamil{padding-top:0;padding-bottom:clamp(16px,3vw,32px)}
+.tamil h2{font-size:clamp(30px,3.4vw,44px)}
+.tamil .wrap>div.box2{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,4vw,56px);align-items:center;background:light-dark(#e6effe,#14223e);border-radius:28px;padding:clamp(28px,4vw,56px)}
+.tamil ul{margin:28px 0 0;padding:0;display:grid;gap:12px}
+.tamil li{list-style:none;padding-left:30px;position:relative}
+.tamil li{color:var(--ink)}
+.tamil li::before{content:"";position:absolute;left:0;top:5px;width:18px;height:18px;border-radius:50%;background:#1e6fd9 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 9l3 3 5-6' stroke='white' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E")}
+.tamil .pic{border-radius:20px;overflow:hidden;border:8px solid #0c1230;box-shadow:0 30px 60px -30px #1a1f4d66}
+.led{position:relative;aspect-ratio:16/9;background:#0a1b45}
+.led img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ledtxt{position:absolute;inset:0;display:grid;place-content:center;text-align:center;gap:.5em;padding:6%;color:#fff;text-shadow:0 2px 12px #00000055}
+.ledtxt .en{font:800 clamp(18px,2.6vw,32px)/1.15 "Plus Jakarta Sans",sans-serif;letter-spacing:-.01em}
+.ledtxt .ta{font:700 clamp(16px,2.3vw,28px)/1.3 "Noto Sans Tamil",sans-serif}
+@media(max-width:880px){.tamil .wrap>div.box2{grid-template-columns:1fr}}
+</style>
+<section class="tamil band" id="tamil">
+  <div class="wrap">
+  <div class="box2">
+    <div>
+      <h2>Supports bilingual churches.</h2>
+      <p class="sub">For services where the preacher and an interpreter share the stage.</p>
+      <ul>
+        <li>English on top, Tamil beneath, on one slide</li>
+        <li>Each verse from both Bibles, side by side</li>
+        <li>The same look on the LED and the livestream</li>
+      </ul>    </div>
+    <div class="pic led">
+      <video src="assets/glass.mp4" poster="assets/stage.webp" autoplay muted loop playsinline preload="metadata"></video>
+      <div class="ledtxt"><p class="en">Make room for the King.</p><p class="ta">ராஜாவுக்கு இடம் கொடுங்கள்.</p></div>
+    </div>
+  </div>
+  </div>
+</section>
 
-  <section class="moment wide wrap">
-    <h2>The whole service in one place.</h2>
-    <div class="shot"><picture><source media="(max-width:820px)" srcset="assets/img/order-m.webp" width="588" height="985"><img src="assets/img/app-songs.webp" width="2400" height="717" loading="lazy" alt="The running order with songs, announcements and the sermon, and the slides of a Tamil song."></picture></div>
-  </section>
+<style>
+.faq .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(28px,5vw,72px)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:64px;font:700 18px/1.35 "Plus Jakarta Sans",sans-serif}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:none;width:32px;height:32px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-size:20px;font-weight:500;transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq summary:focus-visible{outline:3px solid var(--blue2);outline-offset:4px;border-radius:8px}
+.faq details p{color:var(--ink2);padding:0 48px 20px 0}
+@media(max-width:880px){.faq .wrap{grid-template-columns:1fr}}
+</style>
+<section class="faq band" id="faq">
+  <div class="wrap">
+    <h2>Questions.</h2>
+    <div>
+      <details open><summary>What does the pilot cost?</summary><p>Nothing. We set up each pilot church personally and shape the app around your feedback.</p></details>
+      <details><summary>What do we need?</summary><p>A Mac or Windows computer connected to your LED or projector, an audio feed from your sound desk, and internet for the sermon assistant.</p></details>
+      <details><summary>What if the internet drops?</summary><p>Songs, Bible and slides keep running. The sermon assistant resumes when you're back online.</p></details>
+      <details><summary>Can we bring our own songs and Bibles?</summary><p>Yes. Import songs from Word, PDF and PowerPoint, and add the Bibles your church reads.</p></details>
+    </div>
+  </div>
+</section>
 
-  <section class="end wrap">
-    <h2>Your congregation never<br>loses the verse.</h2>
-    <a class="btn lg" href="mailto:admin@rhemio.app?subject=Rhemio%20Live%20pilot&amp;body=Church%3A%0ACity%3A%0ALanguages%3A%0A">Join the free pilot</a>
-  </section>
-</main>
+<style>
+.end{padding-block:0 clamp(48px,7vw,88px)}
+.end .box{background:light-dark(#e6effe,#14223e);color:var(--ink);border-radius:28px;padding:clamp(48px,7vw,96px) clamp(24px,5vw,72px);text-align:center}
+.end h2{font-size:clamp(36px,5vw,60px);max-width:14ch;margin-inline:auto}
+</style>
+<section class="end wrap">
+  <div class="box">
+    <h2>Bring Rhemio Live to your church.</h2>
+    <div class="cta">
+      <a class="btn pri" href="mailto:admin@rhemio.app?subject=Rhemio%20Live%20pilot&amp;body=Church%3A%0ACity%3A%0ALanguages%3A%0A">Join the free pilot</a>
+      <a class="btn sec" href="https://wa.me/919500995305?text=Hi%2C%20I%27d%20like%20to%20know%20about%20the%20Rhemio%20Live%20pilot%20for%20our%20church." target="_blank" rel="noopener" data-wa><svg><use href="#wa"/></svg>Talk to us on WhatsApp</a>
+    </div>
+  </div>
+</section>
 
-<footer>
+<style>
+.foot{border-top:1px solid var(--line);padding-block:28px;color:var(--ink2);font-size:15px}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center}
+.foot nav{margin-left:auto;display:flex;flex-wrap:wrap;gap:22px}.foot a{text-decoration:none}.foot a:hover{color:var(--ink)}
+</style>
+<footer class="foot">
   <div class="wrap">
     <span>© 2026 Rhemio</span>
     <nav><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="mailto:admin@rhemio.app">admin@rhemio.app</a></nav>
   </div>
 </footer>
+
+<script>
+{
+  // WhatsApp number to fill in: digits only, with country code.
+  const WA = "919500995305";
+  if (WA) for (const a of document.querySelectorAll("[data-wa]"))
+    a.href = "https://wa.me/" + WA + "?text=" + encodeURIComponent("Hi, I'd like to know about the Rhemio Live pilot for our church.");
+}
+</script>
+<script>
+// The clickable demo: a small copy of the app's screen. Nothing here talks to a server or an AI;
+// the sermon below is a sample written for this page, and the song is a public-domain hymn (1873).
+{
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const root = $("#dm"); if(root){
+  const SONG = [
+    ["Verse 1", "Blessed assurance, Jesus is mine!\nO what a foretaste of glory divine!\nHeir of salvation, purchase of God,\nBorn of His Spirit, washed in His blood."],
+    ["Chorus", "This is my story, this is my song,\nPraising my Saviour all the day long;\nThis is my story, this is my song,\nPraising my Saviour all the day long."],
+    ["Verse 2", "Perfect submission, perfect delight,\nVisions of rapture now burst on my sight;\nAngels descending bring from above\nEchoes of mercy, whispers of love."],
+    ["Verse 3", "Perfect submission, all is at rest,\nI in my Saviour am happy and blest,\nWatching and waiting, looking above,\nFilled with His goodness, lost in His love."]];
+  const BENE = [["Numbers 6:24–25", "The LORD bless thee, and keep thee:\nThe LORD make his face shine upon thee,\nand be gracious unto thee:"],
+                ["Numbers 6:26", "The LORD lift up his countenance upon thee,\nand give thee peace."]];
+  // [line, card to add after it]
+  const SERMON = [
+    ["Good morning, church. Open your Bibles with me to the Gospel of John."],
+    ["Chapter three, verse sixteen. Let's read it together."],
+    ["For God so loved the world, that he gave his only begotten Son…", {k:"verse", t:"John 3:16 · KJV", p:"For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life.",
+      led:"For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life.\n<small>John 3:16 · KJV</small>", st:"<small>John 3:16 · KJV</small>For God so loved the world, that he gave his only begotten Son…"}],
+    ["So my first point this morning: God's love has no limits."],
+    ["Not a limit of place, not a limit of people, not a limit of time.", {k:"point", t:"1. God's love has no limits", p:"Place, people, time: none of them stop it.",
+      led:"<span class=big>1. God's love has no limits</span>", st:"<small>Point 1</small>God's love has no limits"}],
+    ["Write this down if you're taking notes."],
+    ["Love isn't just something God feels. Love is who God is.", {k:"quote", t:"His own line", p:"Love isn't just something God feels. Love is who God is.",
+      led:"“Love isn't just something God feels.\nLove is who God is.”", st:"<small>This morning</small>“Love isn't just something God feels. Love is who God is.”"}],
+    ["And that changes how we see the person sitting next to us."],
+    ["Let's look at what that love asked of Him…"]];
+  let mode = "sermon", step = 0, timer = null, liveKey = null, streamLine = 0, songLive = null, cardN = 0;
+  const led = $("#dmLed .dm-scr"), l3 = $("#dmStream .dm-l3");
+  function show(ledHtml, st, sub){
+    led.innerHTML = ledHtml || ""; led.classList.toggle("long", led.textContent.length > 110); $("#dmLedSub").textContent = sub || "Nothing on screen";
+    if(st){ l3.innerHTML = st; l3.hidden = false; l3.style.animation = "none"; l3.offsetHeight; l3.style.animation = ""; } else l3.hidden = true;
+    $("#dmTry").innerHTML = mode === "sermon" ? "That's on the LED and the stream now. Try <b>Blessed Assurance</b> on the left next." : "Click another slide, or switch the stream between <b>Lines 1–2</b> and <b>Lines 3–4</b>.";
+  }
+  function addLine(txt, linked){
+    const p = document.createElement("p"); p.textContent = txt;
+    if(linked){ p.classList.add("lk"); const s = document.createElement("sup"); s.textContent = linked; p.appendChild(s); }
+    const box = $("#dmLines"); box.appendChild(p); while(box.children.length > 9) box.firstChild.remove();
+  }
+  function addCard(c){
+    const box = $("#dmCards"); box.querySelector(".dm-wait")?.remove();
+    cardN++;
+    const el = document.createElement("div"); el.className = "dm-card " + c.k; el.dataset.key = cardN;
+    el.innerHTML = `<small>${{verse:"Verse",point:"Point",quote:"Quote"}[c.k]}<sup>${cardN}</sup></small><strong></strong><p></p><div class="row"><button>Show</button></div>`;
+    el.querySelector("strong").textContent = c.t; el.querySelector("p").textContent = c.p;
+    el.querySelector("button").onclick = ()=>{
+      liveKey = el.dataset.key;
+      $$(".dm-card").forEach(x=>{ const on = x === el; x.classList.toggle("live", on); x.querySelector("button").textContent = on ? "On screen" : "Show";
+        x.querySelector(".dm-tag")?.remove(); if(on) x.querySelector(".row").insertAdjacentHTML("beforeend", `<span class="dm-tag">Live</span>`); });
+      show(c.led, c.st, c.t);
+    };
+    box.prepend(el); while(box.children.length > 4) box.lastChild.remove();
+    if(!touched){ const b = el.querySelector("button"); b.classList.add("dm-hint"); bubble(b, "Press Show to put it on the LED"); }
+  }
+  // Until the visitor clicks something, the next thing to try pulses, with a small label above it.
+  let touched = false;
+  function bubble(target, text){
+    root.querySelector(".dm-bubble")?.remove(); if(touched) return;
+    const r = target.getBoundingClientRect(), w = root.getBoundingClientRect();
+    const b = document.createElement("div"); b.className = "dm-bubble"; b.textContent = text;
+    b.style.left = (r.left - w.left - 6) + "px"; b.style.top = (r.top - w.top - 40) + "px"; root.style.position = "relative"; root.appendChild(b);
+  }
+  function tick(){
+    if(step >= SERMON.length){ step = 0; cardN = 0; $("#dmLines").innerHTML = ""; $("#dmCards").innerHTML = `<p class="dm-wait">Cards appear here as he preaches…</p>`; }
+    const [line, card] = SERMON[step++];
+    addLine(line, card ? cardN + 1 : 0);
+    if(card) setTimeout(()=>addCard(card), 900);
+  }
+  function tiles(box, list, kind){
+    box.innerHTML = list.map(([cap, t], i)=>`<button class="dm-tile" data-i="${i}" data-kind="${kind}"><span class="cap">${cap}</span><span class="scr"></span></button>`).join("");
+    box.querySelectorAll(".scr").forEach((s, i)=>s.textContent = list[i][1]);
+  }
+  tiles($("#dmTiles"), SONG, "song"); tiles($("#dmBene"), BENE, "bene");
+  function streamText(lines){ return lines.split("\n").slice(streamLine, streamLine + 2).join("\n"); }
+  function showSlide(kind, i){
+    const list = kind === "song" ? SONG : BENE; songLive = {kind, i};
+    $$(".dm-tile").forEach(t=>{ const on = t.dataset.kind === kind && +t.dataset.i === i;
+      t.classList.toggle("live", on); t.classList.toggle("next", t.dataset.kind === kind && +t.dataset.i === i + 1);
+      const cap = t.querySelector(".cap"); cap.querySelector(".dm-tag")?.remove(); if(on) cap.insertAdjacentHTML("beforeend", `<span class="dm-tag">Live</span>`); });
+    const [cap, text] = list[i];
+    $("#dmStLines").hidden = false;
+    // Songs carry no title on the LED or stream; the Benediction shows its reference under the verse.
+    show(kind === "bene" ? text + `\n<small>${cap} · KJV</small>` : text, kind === "bene" ? `<small>${cap} · KJV</small>` + streamText(text) : streamText(text), kind === "song" ? `Blessed Assurance · ${cap}` : cap);
+    $("#dmLed").classList.toggle("bg", kind === "song");
+  }
+  root.addEventListener("click", e=>{
+    if(!touched && e.target.closest("button")){ touched = true; root.querySelectorAll(".dm-hint").forEach(x=>x.classList.remove("dm-hint")); root.querySelector(".dm-bubble")?.remove();
+      setTimeout(()=>{ const ba = root.querySelector('[data-mode=songs]'); if(mode === "sermon") ba.classList.add("dm-hint"); }, 1200); }
+    else if(e.target.closest("[data-mode=songs]")) e.target.closest("[data-mode=songs]").classList.remove("dm-hint");
+    const m = e.target.closest("[data-mode]");
+    if(m){ mode = m.dataset.mode; $$(".dm-order button").forEach(b=>b.classList.toggle("on", b === m));
+      $$("[data-pane]").forEach(p=>p.hidden = p.dataset.pane !== mode);
+      $("#dmTry").innerHTML = mode === "sermon" ? "Press <b>Show</b> on a card to put it on the LED and the stream." : "Click a slide: the LED shows all of it, the stream shows two lines.";
+      return; }
+    const t = e.target.closest(".dm-tile"); if(t){ showSlide(t.dataset.kind, +t.dataset.i); return; }
+    const sl = e.target.closest("[data-sl]");
+    if(sl){ streamLine = +sl.dataset.sl; $$("[data-sl]").forEach(b=>b.classList.toggle("on", b === sl)); if(songLive) showSlide(songLive.kind, songLive.i); }
+  });
+  // A moving background for the songs, as churches use on the LED.
+  const v = document.createElement("video"); Object.assign(v, {src:"assets/glass.mp4", muted:true, loop:true, playsInline:true, autoplay:true}); v.setAttribute("muted", ""); $("#dmLed").prepend(v);
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // The sermon runs only while the demo is on screen.
+  new IntersectionObserver(es=>es.forEach(en=>{
+    if(en.isIntersecting && !timer){ tick(); timer = setInterval(tick, still ? 6000 : 3200); }
+    else if(!en.isIntersecting && timer){ clearInterval(timer); timer = null; }
+  }), {threshold:.25}).observe(root);
+  }
+}
+</script>
 </body>
 </html>
